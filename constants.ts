@@ -51,7 +51,7 @@ export const PROJECTS: Project[] = [
     image: "https://res.cloudinary.com/dalmvzwgj/image/upload/v1783522451/skills_dev_thumbnail_1783522136604_i04o08.jpg",
     description: "An interactive skill development platform offering 11-12 week learning roadmaps for Front-end, Back-end, and AI applications. It features target tracking, time tips, and is deployed via an AWS S3 bucket for optimal performance.",
     githubLink: "https://github.com/Thrishal1105/Skills_Dev.git",
-    previewLink: "https://skills-dev-care.vercel.app/"
+    previewLink: "https://skillsdevs.vercel.app/"
   },
 
   {
