@@ -36,7 +36,7 @@ export const Sidebar: React.FC = () => {
       {/* Social Icons */}
       <div className="flex gap-4 mt-4">
         <a
-          href="https://www.linkedin.com/in/dharshanoj-thrishal/"
+          href="https://www.linkedin.com/in/dharshanojthrishal/"
           target="_blank"
           rel="noopener noreferrer"
           className="p-3 rounded-full bg-white/5 hover:bg-neon-green hover:text-navy-panel transition-all duration-300 group relative"
