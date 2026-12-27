@@ -3,13 +3,36 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dharshanoj Thrishal </title>
-    <meta name="description" content="Portfolio of a Data Analyst and Full Stack Developer" />
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Dharshanoj Thrishal" />
+    <meta name="theme-color" content="#0e7d77" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <!--SEO_START-->
+    <title>Dharshanoj Thrishal | Software Engineer &amp; AI Developer</title>
+    <meta name="description" content="Portfolio of Dharshanoj Thrishal, a Software Engineer specializing in AI, machine learning, RAG systems, and full-stack development with Python, React, and AWS." />
+    <link rel="canonical" href="https://dharshanojthrishal.vercel.app/" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Dharshanoj Thrishal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Dharshanoj Thrishal | Software Engineer &amp; AI Developer" />
+    <meta property="og:description" content="Portfolio of Dharshanoj Thrishal, a Software Engineer specializing in AI, machine learning, RAG systems, and full-stack development with Python, React, and AWS." />
+    <meta property="og:url" content="https://dharshanojthrishal.vercel.app/" />
+    <meta property="og:image" content="https://dharshanojthrishal.vercel.app/og-image.jpg" />
+    <meta property="og:image:alt" content="Dharshanoj Thrishal - Software Engineer | AI &amp; Full-Stack Development" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Dharshanoj Thrishal | Software Engineer &amp; AI Developer" />
+    <meta name="twitter:description" content="Portfolio of Dharshanoj Thrishal, a Software Engineer specializing in AI, machine learning, RAG systems, and full-stack development with Python, React, and AWS." />
+    <meta name="twitter:image" content="https://dharshanojthrishal.vercel.app/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Dharshanoj Thrishal - Software Engineer | AI &amp; Full-Stack Development" />
+    <!--SEO_END-->
+
+    <!-- Preconnect for fonts & media -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -52,54 +75,43 @@
       }
     </script>
     <style>
-        /* Custom scrollbar for the main content area */
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 8px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: #263240; 
-            border-radius: 4px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #4a5568; 
-            border-radius: 4px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-            background: #00C853; 
-        }
+      /* Custom scrollbar for the main content area */
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 8px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: #263240;
+        border-radius: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #4a5568;
+        border-radius: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: #00C853;
+      }
 
-        /* Floating Animations */
-        @keyframes float {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-20px); }
-        }
-        @keyframes float-delayed {
-          0%, 100% { transform: translateY(0px) rotate(0deg); }
-          50% { transform: translateY(-15px) rotate(8deg); }
-        }
-        @keyframes float-slow {
-          0%, 100% { transform: translateY(0px) rotate(0deg); }
-          50% { transform: translateY(-10px) rotate(-5deg); }
-        }
+      /* Floating Animations */
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+      }
+      @keyframes float-delayed {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-15px) rotate(8deg); }
+      }
+      @keyframes float-slow {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-10px) rotate(-5deg); }
+      }
 
-        .animate-float { animation: float 6s ease-in-out infinite; }
-        .animate-float-delayed { animation: float-delayed 7s ease-in-out infinite; animation-delay: 1s; }
-        .animate-float-slow { animation: float-slow 8s ease-in-out infinite; animation-delay: 2s; }
+      .animate-float { animation: float 6s ease-in-out infinite; }
+      .animate-float-delayed { animation: float-delayed 7s ease-in-out infinite; animation-delay: 1s; }
+      .animate-float-slow { animation: float-slow 8s ease-in-out infinite; animation-delay: 2s; }
     </style>
-  <script type="importmap">
-{
-  "imports": {
-    "react/": "https://aistudiocdn.com/react@^19.2.1/",
-    "react": "https://aistudiocdn.com/react@^19.2.1",
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/",
-    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.556.0"
-  }
-}
-</script>
-<link rel="stylesheet" href="/index.css">
-</head>
+  </head>
   <body class="bg-gray-900 text-white">
-    <div id="root"></div>
-  <script type="module" src="/index.tsx"></script>
-</body>
+    <div id="root"><!--APP_HTML--></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
 </html>

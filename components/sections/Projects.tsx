@@ -1,25 +1,29 @@
-
 import React from 'react';
 import { PROJECTS } from '../../constants';
 import { ExternalLink, Github, Eye } from 'lucide-react';
 
 export const Projects: React.FC = () => {
   return (
-    <div className="h-full overflow-y-auto custom-scrollbar p-12">
-      <h2 className="text-4xl font-heading font-bold mb-2">Projects</h2>
-      <div className="w-20 h-1.5 bg-neon-green rounded-full mb-8"></div>
+    <section
+      aria-labelledby="projects-heading"
+      className="h-full overflow-y-auto custom-scrollbar p-12"
+    >
+      <h1 id="projects-heading" className="text-4xl font-heading font-bold mb-2">
+        Projects
+      </h1>
+      <div aria-hidden="true" className="w-20 h-1.5 bg-neon-green rounded-full mb-8"></div>
 
       {/* Projects Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pb-10">
         {PROJECTS.map((project) => (
-          <div
+          <article
             key={project.id}
             className="group bg-navy-panel rounded-2xl overflow-hidden border border-white/5 hover:-translate-y-2 transition-transform duration-300 shadow-lg flex flex-col h-full"
           >
             <div className="relative overflow-hidden h-48 bg-gray-900/50">
               <img
                 src={project.image}
-                alt={project.title}
+                alt={`${project.title} — ${project.category} project by Dharshanoj Thrishal`}
                 loading="lazy"
                 decoding="async"
                 className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
@@ -33,8 +37,9 @@ export const Projects: React.FC = () => {
                     rel="noopener noreferrer"
                     className="p-3 bg-white rounded-full text-navy-panel hover:bg-neon-green hover:scale-110 transition-all duration-300"
                     title="View Code"
+                    aria-label={`View ${project.title} source code on GitHub`}
                   >
-                    <Github size={20} />
+                    <Github size={20} aria-hidden="true" />
                   </a>
                 )}
 
@@ -42,13 +47,14 @@ export const Projects: React.FC = () => {
                 {project.previewLink && (
                   <a
                     href={project.previewLink}
-                    target={project.previewLink === '#' ? undefined : "_blank"}
-                    rel={project.previewLink === '#' ? undefined : "noopener noreferrer"}
+                    target={project.previewLink === '#' ? undefined : '_blank'}
+                    rel={project.previewLink === '#' ? undefined : 'noopener noreferrer'}
                     className="p-3 bg-white rounded-full text-navy-panel hover:bg-neon-green hover:scale-110 transition-all duration-300"
-                    title={project.previewLink === '#' ? "Preview coming soon" : "Live Preview"}
+                    title={project.previewLink === '#' ? 'Preview coming soon' : 'Live Preview'}
+                    aria-label={`Open ${project.title} live preview`}
                     onClick={(e) => project.previewLink === '#' && e.preventDefault()}
                   >
-                    <Eye size={20} />
+                    <Eye size={20} aria-hidden="true" />
                   </a>
                 )}
 
@@ -57,8 +63,9 @@ export const Projects: React.FC = () => {
                   <a
                     href={project.link}
                     className="p-3 bg-neon-green rounded-full text-navy-panel hover:scale-110 transition-transform"
+                    aria-label={`Open ${project.title}`}
                   >
-                    <ExternalLink size={24} />
+                    <ExternalLink size={24} aria-hidden="true" />
                   </a>
                 )}
               </div>
@@ -68,16 +75,16 @@ export const Projects: React.FC = () => {
               <span className="text-neon-green text-xs font-bold uppercase tracking-wider mb-2">
                 {project.category}
               </span>
-              <h3 className="text-xl font-bold mb-3 group-hover:text-neon-green transition-colors">
+              <h2 className="text-xl font-bold mb-3 group-hover:text-neon-green transition-colors">
                 {project.title}
-              </h3>
+              </h2>
               <p className="text-gray-400 text-sm leading-relaxed mb-4 flex-1">
                 {project.description}
               </p>
             </div>
-          </div>
+          </article>
         ))}
       </div>
-    </div>
+    </section>
   );
 };

@@ -1,7 +1,7 @@
-
 import React from 'react';
 import { Home, User, FileText, Briefcase, Mail, Trophy } from 'lucide-react';
 import { SectionId } from '../types';
+import { ROUTES } from '../seo';
 
 interface NavigationProps {
   activeSection: SectionId;
@@ -10,24 +10,37 @@ interface NavigationProps {
 
 export const Navigation: React.FC<NavigationProps> = ({ activeSection, onNavigate }) => {
   const navItems: { id: SectionId; icon: React.ReactNode; label: string }[] = [
-    { id: 'home', icon: <Home size={20} />, label: 'Home' },
-    { id: 'about', icon: <User size={20} />, label: 'About' },
-    { id: 'resume', icon: <FileText size={20} />, label: 'Resume' },
-    { id: 'projects', icon: <Briefcase size={20} />, label: 'Projects' },
-    { id: 'achievements', icon: <Trophy size={20} />, label: 'Achievements' },
-    { id: 'contact', icon: <Mail size={20} />, label: 'Contact' },
+    { id: 'home', icon: <Home size={20} aria-hidden="true" />, label: 'Home' },
+    { id: 'about', icon: <User size={20} aria-hidden="true" />, label: 'About' },
+    { id: 'resume', icon: <FileText size={20} aria-hidden="true" />, label: 'Resume' },
+    { id: 'projects', icon: <Briefcase size={20} aria-hidden="true" />, label: 'Projects' },
+    { id: 'achievements', icon: <Trophy size={20} aria-hidden="true" />, label: 'Achievements' },
+    { id: 'contact', icon: <Mail size={20} aria-hidden="true" />, label: 'Contact' },
   ];
 
+  const handleLinkClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    section: SectionId
+  ) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+      return;
+    }
+    event.preventDefault();
+    onNavigate(section);
+  };
+
   return (
-    <div className="h-full flex flex-col justify-center">
+    <nav aria-label="Main navigation" className="h-full flex flex-col justify-center">
       <div className="bg-pill-bg/90 backdrop-blur-md px-3 py-6 rounded-full shadow-2xl border border-white/5 flex flex-col gap-6 items-center">
         {navItems.map((item) => {
           const isActive = activeSection === item.id;
           return (
-            <button
+            <a
               key={item.id}
-              onClick={() => onNavigate(item.id)}
+              href={ROUTES[item.id].path}
+              onClick={(e) => handleLinkClick(e, item.id)}
               aria-label={item.label}
+              aria-current={isActive ? 'page' : undefined}
               className="relative group flex items-center justify-center"
             >
               {/* Tooltip */}
@@ -36,19 +49,19 @@ export const Navigation: React.FC<NavigationProps> = ({ activeSection, onNavigat
               </span>
 
               {/* Icon Container */}
-              <div 
+              <div
                 className={`p-3 rounded-full transition-all duration-300 ${
-                  isActive 
-                    ? 'bg-neon-green text-navy-panel shadow-glow scale-110' 
+                  isActive
+                    ? 'bg-neon-green text-navy-panel shadow-glow scale-110'
                     : 'text-gray-400 hover:text-white hover:bg-white/10'
                 }`}
               >
                 {item.icon}
               </div>
-            </button>
+            </a>
           );
         })}
       </div>
-    </div>
+    </nav>
   );
 };
