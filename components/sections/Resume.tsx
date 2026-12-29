@@ -23,9 +23,9 @@ export const Resume: React.FC = () => {
             <h2 className="text-2xl font-bold">Experience</h2>
           </div>
 
-          <div className="space-y-6">
+          <ol className="space-y-6 list-none">
             {EXPERIENCE.map((job) => (
-              <div key={job.id} className="relative flex flex-col md:flex-row gap-4 md:gap-8 group">
+              <li key={job.id} className="relative flex flex-col md:flex-row gap-4 md:gap-8 group">
                 <div
                   aria-hidden="true"
                   className="hidden md:block absolute left-[160px] top-0 bottom-0 w-px bg-gray-700"
@@ -54,9 +54,9 @@ export const Resume: React.FC = () => {
                   <h3 className="text-xl font-bold text-white mb-1 leading-tight">{job.role}</h3>
                   <p className="text-gray-400 text-sm leading-relaxed mt-2">{job.description}</p>
                 </div>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
 
         {/* Education Column */}
@@ -68,9 +68,9 @@ export const Resume: React.FC = () => {
             <h2 className="text-2xl font-bold">Education</h2>
           </div>
 
-          <div className="space-y-6">
+          <ol className="space-y-6 list-none">
             {EDUCATION.map((edu) => (
-              <div key={edu.id} className="relative flex flex-col md:flex-row gap-4 md:gap-8 group">
+              <li key={edu.id} className="relative flex flex-col md:flex-row gap-4 md:gap-8 group">
                 <div
                   aria-hidden="true"
                   className="hidden md:block absolute left-[160px] top-0 bottom-0 w-px bg-gray-700"
@@ -96,9 +96,9 @@ export const Resume: React.FC = () => {
                   <h3 className="text-xl font-bold text-white mb-1 leading-tight">{edu.degree}</h3>
                   <p className="text-gray-400 text-sm leading-relaxed mt-2">{edu.description}</p>
                 </div>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </div>
 
@@ -122,16 +122,16 @@ export const Resume: React.FC = () => {
               <h3 className="text-lg font-bold text-white mb-4 border-b border-gray-700 pb-2 inline-block">
                 {group.category}
               </h3>
-              <div className="flex flex-wrap gap-3">
+              <ul className="flex flex-wrap gap-3 list-none">
                 {group.skills.map((skill, idx) => (
-                  <div
+                  <li
                     key={idx}
                     className="px-4 py-2 bg-dark-card/50 rounded-lg text-sm font-medium text-gray-300 border border-white/5 shadow-sm hover:text-neon-green hover:border-neon-green/30 hover:bg-neon-green/5 transition-all duration-300 cursor-default"
                   >
                     {skill}
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           ))}
         </div>
@@ -149,16 +149,16 @@ export const Resume: React.FC = () => {
         </div>
 
         <div className="bg-navy-panel p-8 rounded-3xl border border-white/5">
-          <div className="flex flex-wrap gap-4">
+          <ul className="flex flex-wrap gap-4 list-none">
             {SOFT_SKILLS.map((skill, index) => (
-              <div
+              <li
                 key={index}
                 className="px-5 py-3 bg-white/5 rounded-full text-sm font-medium text-white border border-white/10 hover:bg-neon-green hover:text-navy-panel hover:font-bold hover:scale-105 transition-all duration-300 cursor-default shadow-lg"
               >
                 {skill}
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
 

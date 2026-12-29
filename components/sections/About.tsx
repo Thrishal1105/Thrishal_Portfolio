@@ -6,22 +6,22 @@ export const About: React.FC = () => {
     {
       icon: <Code size={32} className="text-neon-green" aria-hidden="true" />,
       title: 'Full-Stack Development',
-      desc: 'Building scalable, responsive, and robust applications using React.js and Node.js.',
+      desc: 'Building responsive web applications with Python, JavaScript, React.js, and Node.js, from frontend interfaces to backend APIs.',
     },
     {
       icon: <BrainCircuit size={32} className="text-neon-green" aria-hidden="true" />,
       title: 'AI & Machine Learning',
-      desc: 'Developing intelligent solutions including RAG systems, LLMs, and document intelligence models.',
+      desc: 'Developing offline RAG systems, LLM workflows, and computer vision applications using LangChain, Ollama, and OpenCV.',
     },
     {
       icon: <Cloud size={32} className="text-neon-green" aria-hidden="true" />,
       title: 'Cloud Deployment',
-      desc: 'Deploying applications and automating workflows using AWS, CI/CD pipelines, and GitHub Actions.',
+      desc: 'Deploying static and web applications on AWS and automating builds and workflows with CI/CD pipelines and GitHub Actions.',
     },
     {
       icon: <Database size={32} className="text-neon-green" aria-hidden="true" />,
       title: 'Backend & Databases',
-      desc: 'Architecting robust APIs and integrating advanced databases like MongoDB and ChromaDB.',
+      desc: 'Designing relational, document, and vector data layers with MySQL, MongoDB, and ChromaDB to support web and AI applications.',
     },
   ];
 
@@ -48,9 +48,9 @@ export const About: React.FC = () => {
       </div>
 
       <h2 className="text-2xl font-bold mb-8">What I Do</h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-8">
+      <ul className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-8 list-none">
         {services.map((service, index) => (
-          <div
+          <li
             key={index}
             className="bg-navy-panel p-8 rounded-3xl hover:-translate-y-2 transition-transform duration-300 border border-white/5 shadow-lg group"
           >
@@ -59,9 +59,9 @@ export const About: React.FC = () => {
             </div>
             <h3 className="text-xl font-bold mb-3">{service.title}</h3>
             <p className="text-gray-400 text-sm leading-relaxed">{service.desc}</p>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
 
       <h2 className="text-2xl font-bold mb-8 mt-8">
         GitHub <span className="text-neon-green">Stats</span>

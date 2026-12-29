@@ -80,8 +80,8 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
         </h1>
 
         <p className="font-sans text-gray-400 text-lg max-w-xl leading-relaxed mb-10">
-          I am Dharshanoj Thrishal, a Software Engineer building intelligent solutions using AI,
-          Machine Learning, and modern Full-Stack technologies.
+          I am Dharshanoj Thrishal, a Software Engineer building AI, machine learning, RAG, and
+          full-stack web applications with Python, React, LangChain, ChromaDB, and AWS.
         </p>
 
         <div className="flex gap-4">

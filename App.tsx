@@ -109,6 +109,46 @@ const App: React.FC<AppProps> = ({ initialSection = 'home' }) => {
             >
               {CONTACT_EMAIL}
             </a>
+            <nav
+              aria-label="Verified profile links"
+              className="mt-8 flex flex-wrap justify-center gap-4 text-sm text-gray-400"
+            >
+              <a
+                href="https://www.linkedin.com/in/dharshanojthrishal/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-neon-green transition-colors"
+              >
+                LinkedIn
+              </a>
+              <span aria-hidden="true" className="text-gray-600">·</span>
+              <a
+                href="https://github.com/Thrishal1105"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-neon-green transition-colors"
+              >
+                GitHub
+              </a>
+              <span aria-hidden="true" className="text-gray-600">·</span>
+              <a
+                href="https://www.hackerrank.com/profile/dharshanojthris1"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-neon-green transition-colors"
+              >
+                HackerRank
+              </a>
+              <span aria-hidden="true" className="text-gray-600">·</span>
+              <a
+                href="https://leetcode.com/u/Dharshanoj_Thrishal/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-neon-green transition-colors"
+              >
+                LeetCode
+              </a>
+            </nav>
           </section>
         );
       default:

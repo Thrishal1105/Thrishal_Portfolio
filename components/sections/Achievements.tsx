@@ -27,11 +27,15 @@ export const Achievements: React.FC = () => {
                 decoding="async"
                 className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4 backdrop-blur-sm">
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4 backdrop-blur-sm"
+              >
                 <a
                   href={item.linkedinLink}
                   target="_blank"
                   rel="noopener noreferrer"
+                  tabIndex={-1}
                   className="p-3 bg-[#0077b5] rounded-full text-white hover:bg-[#0077b5]/80 hover:scale-110 transition-all duration-300"
                   title="View on LinkedIn"
                   aria-label={`View ${item.title} post on LinkedIn`}
@@ -51,6 +55,17 @@ export const Achievements: React.FC = () => {
               <p className="text-gray-400 text-sm leading-relaxed mb-4 flex-1">
                 {item.description}
               </p>
+              <div className="pt-3 border-t border-white/5">
+                <a
+                  href={item.linkedinLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-300 hover:text-neon-green transition-colors"
+                >
+                  <Linkedin size={14} aria-hidden="true" />
+                  View LinkedIn Post
+                </a>
+              </div>
             </div>
           </article>
         ))}

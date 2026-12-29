@@ -11,7 +11,12 @@ export const Projects: React.FC = () => {
       <h1 id="projects-heading" className="text-4xl font-heading font-bold mb-2">
         Projects
       </h1>
-      <div aria-hidden="true" className="w-20 h-1.5 bg-neon-green rounded-full mb-8"></div>
+      <div aria-hidden="true" className="w-20 h-1.5 bg-neon-green rounded-full mb-6"></div>
+      <p className="text-gray-400 text-sm md:text-base max-w-2xl leading-relaxed mb-8">
+        Personal builds, academic projects, and interactive prototypes across AI, full-stack
+        development, IoT, and data science—distinct from paid client engagements. Source code and
+        live demos are linked on each card where publicly available.
+      </p>
 
       {/* Projects Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pb-10">
@@ -28,13 +33,17 @@ export const Projects: React.FC = () => {
                 decoding="async"
                 className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4 backdrop-blur-sm">
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4 backdrop-blur-sm"
+              >
                 {/* GitHub Link */}
                 {project.githubLink && (
                   <a
                     href={project.githubLink}
                     target="_blank"
                     rel="noopener noreferrer"
+                    tabIndex={-1}
                     className="p-3 bg-white rounded-full text-navy-panel hover:bg-neon-green hover:scale-110 transition-all duration-300"
                     title="View Code"
                     aria-label={`View ${project.title} source code on GitHub`}
@@ -49,6 +58,7 @@ export const Projects: React.FC = () => {
                     href={project.previewLink}
                     target={project.previewLink === '#' ? undefined : '_blank'}
                     rel={project.previewLink === '#' ? undefined : 'noopener noreferrer'}
+                    tabIndex={-1}
                     className="p-3 bg-white rounded-full text-navy-panel hover:bg-neon-green hover:scale-110 transition-all duration-300"
                     title={project.previewLink === '#' ? 'Preview coming soon' : 'Live Preview'}
                     aria-label={`Open ${project.title} live preview`}
@@ -62,6 +72,7 @@ export const Projects: React.FC = () => {
                 {!project.githubLink && !project.previewLink && project.link && (
                   <a
                     href={project.link}
+                    tabIndex={-1}
                     className="p-3 bg-neon-green rounded-full text-navy-panel hover:scale-110 transition-transform"
                     aria-label={`Open ${project.title}`}
                   >
@@ -81,6 +92,30 @@ export const Projects: React.FC = () => {
               <p className="text-gray-400 text-sm leading-relaxed mb-4 flex-1">
                 {project.description}
               </p>
+              <div className="flex flex-wrap items-center gap-4 pt-3 border-t border-white/5 text-xs font-medium">
+                {project.githubLink && (
+                  <a
+                    href={project.githubLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-gray-300 hover:text-neon-green transition-colors"
+                  >
+                    <Github size={14} aria-hidden="true" />
+                    Source Code
+                  </a>
+                )}
+                {project.previewLink && project.previewLink !== '#' && (
+                  <a
+                    href={project.previewLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-gray-300 hover:text-neon-green transition-colors"
+                  >
+                    <Eye size={14} aria-hidden="true" />
+                    Live Demo
+                  </a>
+                )}
+              </div>
             </div>
           </article>
         ))}

@@ -18,7 +18,7 @@ export const PROJECTS: Project[] = [
     image:
       'https://res.cloudinary.com/dalmvzwgj/image/upload/v1783520814/swiftbite_thumbnail_1783520370126_nocq3z.jpg',
     description:
-      'A full-stack food delivery web application featuring real-time order tracking, payment integration, and interfaces for customers and restaurants.',
+      'A full-stack food delivery demo application featuring real-time order tracking, payment integration, and interfaces for customers and restaurants.',
     githubLink: 'https://github.com/Thrishal1105/SwiftBite_Food_Delivery.git',
     previewLink: 'https://swiftbite-food.vercel.app/',
   },
@@ -62,7 +62,7 @@ export const PROJECTS: Project[] = [
     image:
       'https://res.cloudinary.com/dalmvzwgj/image/upload/v1763904435/Gemini_Generated_Image_6okz46okz46okz46_eladzn.png',
     description:
-      'An automated content generation agent that uses generative AI to draft and optimize social media posts.',
+      'An interactive AI prototype built in Google AI Studio that drafts and organizes social media post content.',
     githubLink: 'https://github.com/Thrishal1105/AI-Post-Generator.git',
     previewLink:
       'https://aistudio.google.com/apps/drive/1U5QmYg-Ax-DyDyty4Yd2pPanGkYV-Vo7?fullscreenApplet=true&showPreview=true&showAssistant=true',
@@ -74,7 +74,7 @@ export const PROJECTS: Project[] = [
     image:
       'https://res.cloudinary.com/dalmvzwgj/image/upload/v1765012455/unnamed_cqewdc.jpg',
     description:
-      'A responsive interior design portfolio website featuring curated gallery showcases and service details.',
+      'A responsive concept website showcasing interior design gallery layouts and service sections.',
     githubLink: 'https://github.com/Thrishal1105/Interior-Design',
     previewLink: 'https://interior-aesthetics.vercel.app/',
   },
@@ -85,7 +85,7 @@ export const PROJECTS: Project[] = [
     image:
       'https://res.cloudinary.com/dalmvzwgj/image/upload/v1763904442/Gemini_Generated_Image_32il3z32il3z32il_vepboq.png',
     description:
-      'A machine learning project built to analyze historical stock data and forecast market trend patterns.',
+      'A machine learning project exploring historical stock data to analyze patterns and model market trends.',
     githubLink: 'https://github.com/Thrishal1105/Stock-Prediction.git',
   },
   {
@@ -95,7 +95,7 @@ export const PROJECTS: Project[] = [
     image:
       'https://res.cloudinary.com/dalmvzwgj/image/upload/v1763904434/Gemini_Generated_Image_919bvt919bvt919b_ivyklm.png',
     description:
-      'An AI-powered application allowing users to virtually preview clothing items using computer vision techniques.',
+      'An interactive computer vision prototype built in Google AI Studio for previewing clothing items virtually.',
     githubLink: 'https://github.com/Thrishal1105/Virtual-Clothes-Try-On-AI.git',
     previewLink:
       'https://aistudio.google.com/apps/drive/1RMjtPqmScfw6euCCknWUyWPMdswNrwIM?fullscreenApplet=true&showPreview=true&showAssistant=true',
