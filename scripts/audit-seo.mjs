@@ -64,6 +64,8 @@ for (const r of routes) {
   if (/<!--APP_HTML-->/.test(html)) { console.error(r.p, 'UNREPLACED APP_HTML'); errors++; }
   if (!/property="og:image:width" content="1344"/.test(html)) { console.error(r.p, 'missing og:image:width'); errors++; }
   if (!/property="og:image:height" content="756"/.test(html)) { console.error(r.p, 'missing og:image:height'); errors++; }
+  const gtmCount = [...html.matchAll(/googletagmanager\.com\/gtm\.js\?id=GTM-KGV8W4X2/g)].length;
+  if (gtmCount !== 1) { console.error(r.p, 'expected exactly 1 GTM-KGV8W4X2 script, found:', gtmCount); errors++; }
   if (ldMatch.length !== 1) { console.error(r.p, 'ld+json count:', ldMatch.length); errors++; }
   else {
     const data = JSON.parse(ldMatch[0][1]);

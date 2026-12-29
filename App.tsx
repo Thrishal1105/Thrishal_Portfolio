@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Sidebar } from './components/Sidebar';
 import { Navigation } from './components/Navigation';
 import { Home } from './components/sections/Home';
@@ -14,9 +14,16 @@ interface AppProps {
   initialSection?: SectionId;
 }
 
+declare global {
+  interface Window {
+    dataLayer?: Record<string, unknown>[];
+  }
+}
+
 const App: React.FC<AppProps> = ({ initialSection = 'home' }) => {
   const [activeSection, setActiveSection] = useState<SectionId>(initialSection);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const lastTrackedPathRef = useRef<string | null>(null);
 
   const navigate = useCallback((section: SectionId) => {
     setActiveSection(section);
@@ -66,6 +73,20 @@ const App: React.FC<AppProps> = ({ initialSection = 'home' }) => {
 
     const twitterDesc = document.querySelector('meta[name="twitter:description"]');
     if (twitterDesc) twitterDesc.setAttribute('content', meta.description);
+
+    // Track SPA route changes in dataLayer without duplicating the initial page load
+    if (lastTrackedPathRef.current === null) {
+      lastTrackedPathRef.current = meta.path;
+    } else if (lastTrackedPathRef.current !== meta.path) {
+      lastTrackedPathRef.current = meta.path;
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'page_view',
+        page_path: meta.path,
+        page_title: meta.title,
+        page_location: meta.canonical,
+      });
+    }
   }, [activeSection]);
 
   const handleLinkClick = (
