@@ -72,6 +72,8 @@ export const About: React.FC = () => {
           alt="GitHub contribution streak statistics for Dharshanoj Thrishal (Thrishal1105)"
           loading="lazy"
           decoding="async"
+          width={495}
+          height={195}
           className="h-auto w-full md:w-auto rounded-xl border border-white/5 shadow-lg"
         />
       </div>

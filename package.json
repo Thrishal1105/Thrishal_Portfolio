@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "typecheck": "tsc --noEmit",
     "build:client": "vite build",
     "build:server": "vite build --ssr entry-server.tsx --outDir dist-server",
     "build": "npm run build:client && npm run build:server && node scripts/prerender.mjs",
+    "test:seo": "node scripts/audit-seo.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
